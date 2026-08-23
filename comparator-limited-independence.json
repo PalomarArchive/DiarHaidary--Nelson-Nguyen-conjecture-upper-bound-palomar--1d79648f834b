@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Palomar.LimitedIndependenceChallenge",
+  "solution_module": "Palomar.LimitedIndependenceSolution",
+  "theorem_names": [
+    "SparseFock.SparseStackLimitedIndependence.rounded_operator_norm_failure_le_delta"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

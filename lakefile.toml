@@ -1,0 +1,44 @@
+name = "NelsonNguyenUpperBoundPalomar"
+version = "0.1.0"
+defaultTargets = [
+  "SparseFockFormal",
+  "PalomarFullIndependentChallenge",
+  "PalomarFullIndependentSolution",
+  "PalomarExactSChallenge",
+  "PalomarExactSSolution",
+  "PalomarLimitedIndependenceChallenge",
+  "PalomarLimitedIndependenceSolution"
+]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
+
+[[lean_lib]]
+name = "SparseFockFormal"
+roots = ["SparseFockFormal"]
+
+[[lean_lib]]
+name = "PalomarFullIndependentChallenge"
+roots = ["Palomar.FullIndependentChallenge"]
+
+[[lean_lib]]
+name = "PalomarFullIndependentSolution"
+roots = ["Palomar.FullIndependentSolution"]
+
+[[lean_lib]]
+name = "PalomarExactSChallenge"
+roots = ["Palomar.ExactSChallenge"]
+
+[[lean_lib]]
+name = "PalomarExactSSolution"
+roots = ["Palomar.ExactSSolution"]
+
+[[lean_lib]]
+name = "PalomarLimitedIndependenceChallenge"
+roots = ["Palomar.LimitedIndependenceChallenge"]
+
+[[lean_lib]]
+name = "PalomarLimitedIndependenceSolution"
+roots = ["Palomar.LimitedIndependenceSolution"]

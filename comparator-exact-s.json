@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Palomar.ExactSChallenge",
+  "solution_module": "Palomar.ExactSSolution",
+  "theorem_names": [
+    "SparseFock.UniformExactS.uniformExactS_main"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

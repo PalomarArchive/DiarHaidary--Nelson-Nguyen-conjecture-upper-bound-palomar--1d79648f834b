@@ -1,0 +1,170 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Nelson--Nguyen conjecture upper bound: SparseStack, exact-s, and limited independence"
+  description: >-
+    Lean 4 formalization of three sparse oblivious-subspace-embedding results
+    at the Nelson--Nguyen parameter scale: the fully independent signed-hash
+    SparseStack construction, independent uniform signed exact-s columns, and
+    a limited-independence transfer for finite laws whose combined hash-sign
+    selector marginals agree with SparseStack through order 4q.  At the stated
+    rounded parameters the selected theorems give failure probability at most
+    delta, with explicit strict bounds s < 1356 q / epsilon and
+    m < 306456 (d + q) / epsilon^2 where those parameter conclusions are
+    packaged.  The formalization is machine checked but has not been peer
+    reviewed and makes no priority claim.
+  authors:
+    - "Diar Heidary"
+  license: "MIT"
+  responsible_maintainers:
+    - "Diar Heidary"
+
+repository:
+  substantive_formalization:
+    id: "DiarHaidary/nelson-nguyen-sparse-fock"
+    revision: "3a8969bfa135b7b5042d7090df992780b8ac567b"
+
+classification:
+  arxiv: ["math.NA", "math.PR"]
+  msc2020: ["65F50", "60B20", "68W20"]
+
+sources:
+  - title: "A Sparse-Fock Proof of the Upper Edge for Fully Independent SparseStack"
+    authors:
+      - "Diar Heidary"
+    contributors:
+      - name: "ChatGPT 5.6 Sol"
+        role: "AI collaborator in proof development, exposition, and Lean formalization"
+      - name: "Claude Fable 5"
+        role: "AI collaborator and adversarial reviewer"
+    id: "https://github.com/DiarHaidary/nelson-nguyen-sparse-fock/blob/3a8969bfa135b7b5042d7090df992780b8ac567b/paper/nelson_nguyen_sparse_fock_candidate_proof.pdf"
+    type: "paper"
+    location: "https://github.com/DiarHaidary/nelson-nguyen-sparse-fock/blob/3a8969bfa135b7b5042d7090df992780b8ac567b/paper/nelson_nguyen_sparse_fock_candidate_proof.pdf"
+    relationship: "formalizes"
+    note: >-
+      Source for the fully independent SparseStack theorem and its explicit
+      constants; the corresponding Lean development is vendored byte for byte
+      from the separately recorded substantive repository revision.
+  - title: "Limited Independence and Uniform Signed Exact-s OSNAP at the Nelson--Nguyen Scale"
+    authors:
+      - "Diar Heidary"
+    contributors:
+      - name: "ChatGPT 5.6 Sol"
+        role: "AI collaborator in proof development, exposition, and Lean formalization"
+      - name: "Claude Fable 5"
+        role: "AI collaborator and adversarial reviewer"
+    id: "https://github.com/DiarHaidary/nelson-nguyen-sparse-fock/blob/3a8969bfa135b7b5042d7090df992780b8ac567b/extensions/limited-independence-exact-s-osnap/report/limited_independence_uniform_exact_s_osnap.pdf"
+    type: "paper"
+    location: "https://github.com/DiarHaidary/nelson-nguyen-sparse-fock/blob/3a8969bfa135b7b5042d7090df992780b8ac567b/extensions/limited-independence-exact-s-osnap/report/limited_independence_uniform_exact_s_osnap.pdf"
+    relationship: "formalizes"
+    note: >-
+      Source for the independent uniform signed exact-s theorem and the
+      combined-selector limited-independence transfer selected here.
+  - title: "OSNAP: Faster Numerical Linear Algebra Algorithms via Sparser Subspace Embeddings"
+    authors:
+      - "Jelani Nelson"
+      - "Huy L. Nguyen"
+    id: "https://doi.org/10.1109/FOCS.2013.21"
+    type: "paper"
+    location: "https://doi.org/10.1109/FOCS.2013.21"
+    relationship: "background"
+    note: "Introduces OSNAP and states the sparse-embedding parameter target addressed by these constructions."
+
+status:
+  scope: >-
+    The selected declarations cover (1) a fixed real matrix with orthonormal
+    columns under fully independent signed-hash SparseStack, (2) independent
+    columns sampled uniformly from the signed exact-s alphabet, and (3) an
+    arbitrary finite law on the combined SparseStack hash-sign selectors whose
+    coordinate marginals match the fully independent law through order
+    4 * failureOrder d delta.  The third statement is not the sharper
+    paper-only formulation with separately 4q-wise signs and 2q-wise hashes.
+    The registry entries do not claim arbitrary OSNAP laws, arbitrary negative
+    dependence, a distribution-wide theorem, or a verified bit-level sampler.
+    The vendored development contains additional proved lemmas and endpoints,
+    including whole-column limited independence for exact-s columns, but those
+    are not selected by the three Comparator configurations in this package.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["ChatGPT 5.6 Sol", "Claude Fable 5"]
+      framework: "OpenAI Codex desktop and Anthropic Claude"
+      tool_setup: >-
+        Human-directed proof development, adversarial review, Lean editing,
+        compilation, axiom auditing, kernel replay, and exact computational
+        checks.
+      prompting_notes: >-
+        Diar Heidary directed the statement, scope, audits, revisions, and
+        release decisions; AI systems assisted with derivation, formalization,
+        falsification, and exposition.
+    - method: "manual"
+      models: []
+      framework: "n/a"
+      tool_setup: "Human mathematical direction, source review, and release audit by Diar Heidary."
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    The work was developed iteratively with explicit retractions, independent
+    adversarial reviews, machine builds, standard-axiom reports, and Lean kernel
+    replay.  AI assistance is disclosed here and in the cited reports.
+
+fidelity:
+  divergences: >-
+    No known divergence between the selected Lean declarations and the
+    corresponding theorem statements in the cited technical reports.  Scope is
+    deliberately narrower than an assertion about every OSNAP distribution.
+    The limited-independence declaration uses 4q-marginal matching of combined
+    hash-sign selectors and must not be described as the distinct paper-only
+    4q-sign/2q-hash refinement.
+
+review:
+  status: "author-audited and agent-reviewed; not peer-reviewed"
+  reviewers:
+    - "Diar Heidary"
+    - "ChatGPT 5.6 Sol"
+    - "Claude Fable 5"
+  notes: >-
+    The proof sources were compiled in Lean 4.33.0, audited for prohibited proof
+    escapes, and replayed with the Lean kernel checker.  The mathematical and
+    statement-correspondence reviews were performed by the author and the named
+    AI collaborators.  No independent human peer review or novelty assessment
+    is claimed.
+
+alignment:
+  namespace: "SparseFock"
+  statements:
+    - source: "Fully independent SparseStack matrix theorem"
+      lean: "SparseFock.MainTheorem.fully_independent_sparseStack_matrix"
+      module: "SparseFockFormal.MainTheorem"
+      status: "proved"
+      note: >-
+        Packages the operator tail, two-sided vector OSE event, exact column
+        sparsity, rounding, explicit constants, and row factorization for a
+        fixed real matrix U satisfying U^T U = I.
+    - source: "Uniform signed exact-s OSNAP theorem"
+      lean: "SparseFock.UniformExactS.uniformExactS_main"
+      module: "SparseFockFormal.UniformExactSMainTheorem"
+      status: "proved"
+      note: >-
+        Packages the operator tail, two-sided OSE event, exactly s nonzeros per
+        column, rounding, explicit constants, and row factorization for
+        independent uniform signed exact-s columns.
+    - source: "Limited-independence SparseStack theorem"
+      lean: "SparseFock.SparseStackLimitedIndependence.rounded_operator_norm_failure_le_delta"
+      module: "SparseFockFormal.SparseStackLimitedIndependence"
+      status: "proved"
+      note: >-
+        Gives the rounded operator-norm failure bound under explicit marginal
+        matching through 4 * failureOrder d delta for the combined hash-sign
+        selector coordinates.
+
+acknowledgements: >-
+  The development uses Lean 4 and Mathlib.  ChatGPT 5.6 Sol assisted with proof
+  development and formalization; Claude Fable 5 contributed adversarial review;
+  Diar Heidary directed and audited the project.  Comparator and NanoDa provide
+  the Palomar proof-to-statement and independent-kernel checks.

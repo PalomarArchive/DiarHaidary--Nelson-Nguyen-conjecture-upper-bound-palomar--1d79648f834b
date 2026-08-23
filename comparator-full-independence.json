@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Palomar.FullIndependentChallenge",
+  "solution_module": "Palomar.FullIndependentSolution",
+  "theorem_names": [
+    "SparseFock.MainTheorem.fully_independent_sparseStack_matrix"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
