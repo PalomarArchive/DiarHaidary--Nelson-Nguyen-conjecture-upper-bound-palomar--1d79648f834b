@@ -39,8 +39,11 @@ def indicator {α : Type*} (s : Set α) (x : α) : ℝ :=
 def prob {α : Type*} [Fintype α] (μ : FiniteLaw α) (s : Set α) : ℝ :=
   μ.expect (indicator s)
 
+universe u_alpha_ip u_iota_ip
+
 /-- The mutually independent product of identical-space finite laws. -/
-def independentProduct {α ι : Type*} [Fintype ι] [DecidableEq ι] [Fintype α]
+def independentProduct {α : Type u_alpha_ip} {ι : Type u_iota_ip}
+    [Fintype ι] [DecidableEq ι] [Fintype α]
     (μ : ι → FiniteLaw α) : FiniteLaw (ι → α) where
   weight x := ∏ i, (μ i).weight (x i)
   weight_nonneg x := Finset.prod_nonneg fun i _hi => (μ i).weight_nonneg (x i)
@@ -112,10 +115,11 @@ abbrev SignedHash (b : ℕ) := Fin b × Sign
 
 /-- The uniform law on a hash location and an independent Rademacher sign. -/
 def selectorLaw (b : ℕ) (hb : 0 < b) : FiniteLaw (SignedHash b) where
-  weight := fun _ => 1 / (2 * (b : ℝ))
+  weight := fun _ => 1 / (((2 : ℕ) : ℝ) * (b : ℝ))
   weight_nonneg := by
     intro _
-    positivity
+    exact div_nonneg zero_le_one
+      (mul_nonneg (Nat.cast_nonneg 2) (Nat.cast_nonneg b))
   sum_weight := by
     simp [Fintype.card_prod]
     have hb0 : (b : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hb)
@@ -144,7 +148,7 @@ def L : ℝ := 90 * cStar ^ 2
 
 /-- The base-two moment order used to obtain failure probability `delta`. -/
 def failureOrder (d : ℕ) (delta : ℝ) : ℕ :=
-  max 1 ⌈Real.logb 2 ((d : ℝ) / delta)⌉₊
+  max 1 ⌈Real.logb ((2 : ℕ) : ℝ) ((d : ℝ) / delta)⌉₊
 
 /-- The auxiliary dimension `d + 2q + 1`. -/
 def Dq (d q : ℕ) : ℕ := d + 2 * q + 1
@@ -168,10 +172,13 @@ def roundedM (d q : ℕ) (epsilon : ℝ) : ℕ :=
 end PaperParameters
 namespace MatrixTail
 
+universe u_m u_n
+
 /-- Apply a real rectangular matrix to a Euclidean vector. -/
-def applyRectMatrix {m n : Type*} [Fintype m] [Fintype n]
+def applyRectMatrix {m : Type u_m} {n : Type u_n} [Fintype m] [Fintype n]
     (K : Matrix m n ℝ) (x : EuclideanSpace ℝ n) : EuclideanSpace ℝ m :=
-  WithLp.toLp 2 (K.mulVec (WithLp.ofLp x))
+  WithLp.toLp (ENNReal.ofNNReal ((2 : ℕ) : NNReal))
+    (K.mulVec (WithLp.ofLp x))
 
 end MatrixTail
 namespace MainTheoremAssembly

@@ -48,29 +48,31 @@ structure FiniteLaw (alpha : Type*) [Fintype alpha] where
 
 namespace FiniteLaw
 
-variable {alpha iota : Type*}
-
 /-- Expectation under an explicit finite law. -/
-def expect [Fintype alpha] (mu : FiniteLaw alpha) (f : alpha -> Real) : Real :=
-  ∑ x, mu.weight x * f x
+def expect {α : Type*} [Fintype α] (μ : FiniteLaw α) (f : α → ℝ) : ℝ :=
+  ∑ x, μ.weight x * f x
 
 /-- The real-valued indicator of a set. -/
-def indicator [Fintype alpha] (s : Set alpha) (x : alpha) : Real := by
-  classical
-  exact if x ∈ s then 1 else 0
+def indicator {α : Type*} (s : Set α) (x : α) : ℝ :=
+  by
+    classical
+    exact if x ∈ s then 1 else 0
 
 /-- Probability of an event. -/
-def prob [Fintype alpha] (mu : FiniteLaw alpha) (s : Set alpha) : Real :=
-  mu.expect (indicator s)
+def prob {α : Type*} [Fintype α] (μ : FiniteLaw α) (s : Set α) : ℝ :=
+  μ.expect (indicator s)
+
+universe u_alpha_ip u_iota_ip
 
 /-- Product law with mutually independent coordinates. -/
-def independentProduct [Fintype iota] [DecidableEq iota] [Fintype alpha]
-    (mu : iota -> FiniteLaw alpha) : FiniteLaw (iota -> alpha) where
-  weight x := ∏ i, (mu i).weight (x i)
-  weight_nonneg x := Finset.prod_nonneg fun i _ => (mu i).weight_nonneg (x i)
+def independentProduct {α : Type u_alpha_ip} {ι : Type u_iota_ip}
+    [Fintype ι] [DecidableEq ι] [Fintype α]
+    (μ : ι → FiniteLaw α) : FiniteLaw (ι → α) where
+  weight x := ∏ i, (μ i).weight (x i)
+  weight_nonneg x := Finset.prod_nonneg fun i _hi => (μ i).weight_nonneg (x i)
   sum_weight := by
     rw [← Fintype.prod_sum]
-    simp only [(mu _).sum_weight, Finset.prod_const_one]
+    simp only [(μ _).sum_weight, Finset.prod_const_one]
 
 end FiniteLaw
 
@@ -148,8 +150,11 @@ abbrev SignedHash (b : Nat) := Fin b × Sign
 
 /-- Uniform row and independent uniform sign for one combined selector. -/
 def selectorLaw (b : Nat) (hb : 0 < b) : FiniteLaw (SignedHash b) where
-  weight := fun _ => 1 / (2 * (b : Real))
-  weight_nonneg := by intro _; positivity
+  weight := fun _ => 1 / (((2 : Nat) : Real) * (b : Real))
+  weight_nonneg := by
+    intro _
+    exact div_nonneg zero_le_one
+      (mul_nonneg (Nat.cast_nonneg 2) (Nat.cast_nonneg b))
   sum_weight := by
     simp [Fintype.card_prod]
     have hb0 : (b : Real) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hb)
@@ -198,7 +203,7 @@ noncomputable def L : Real := 90 * cStar ^ 2
 
 /-- The base-two failure order `max(1, ceil(log_2(d/delta)))`. -/
 noncomputable def failureOrder (d : Nat) (delta : Real) : Nat :=
-  max 1 ⌈Real.logb 2 ((d : Real) / delta)⌉₊
+  max 1 ⌈Real.logb ((2 : Nat) : Real) ((d : Real) / delta)⌉₊
 
 /-- The augmented dimension `d+2q+1`. -/
 def Dq (d q : Nat) : Nat := d + 2 * q + 1

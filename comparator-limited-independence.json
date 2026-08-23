@@ -2,7 +2,8 @@
   "challenge_module": "Palomar.LimitedIndependenceChallenge",
   "solution_module": "Palomar.LimitedIndependenceSolution",
   "theorem_names": [
-    "SparseFock.SparseStackLimitedIndependence.rounded_operator_norm_failure_le_delta"
+    "SparseFock.SparseStackLimitedIndependence.rounded_operator_norm_failure_le_delta",
+    "SparseFock.MainTheoremAssembly.canonicalB_pos"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],

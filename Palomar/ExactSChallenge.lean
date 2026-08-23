@@ -39,7 +39,10 @@ def indicator {α : Type*} (s : Set α) (x : α) : ℝ := by
 def prob {α : Type*} [Fintype α] (μ : FiniteLaw α) (s : Set α) : ℝ :=
   μ.expect (indicator s)
 
-def independentProduct {ι α : Type*} [Fintype ι] [DecidableEq ι] [Fintype α]
+universe u_alpha_ip u_iota_ip
+
+def independentProduct {α : Type u_alpha_ip} {ι : Type u_iota_ip}
+    [Fintype ι] [DecidableEq ι] [Fintype α]
     (μ : ι → FiniteLaw α) : FiniteLaw (ι → α) where
   weight x := ∏ i, (μ i).weight (x i)
   weight_nonneg x := Finset.prod_nonneg fun i _ => (μ i).weight_nonneg (x i)
@@ -89,7 +92,7 @@ noncomputable def cStar : ℝ := (1 - Real.exp (-1))⁻¹
 noncomputable def L : ℝ := 90 * cStar ^ 2
 
 noncomputable def failureOrder (d : ℕ) (delta : ℝ) : ℕ :=
-  max 1 ⌈Real.logb 2 ((d : ℝ) / delta)⌉₊
+  max 1 ⌈Real.logb ((2 : ℕ) : ℝ) ((d : ℝ) / delta)⌉₊
 
 def Dq (d q : ℕ) : ℕ := d + 2 * q + 1
 
@@ -133,9 +136,12 @@ end PaperParameters
 
 namespace MatrixTail
 
-def applyRectMatrix {m n : Type*} [Fintype m] [Fintype n]
+universe u_m u_n
+
+def applyRectMatrix {m : Type u_m} {n : Type u_n} [Fintype m] [Fintype n]
     (K : Matrix m n ℝ) (x : EuclideanSpace ℝ n) : EuclideanSpace ℝ m :=
-  WithLp.toLp 2 (K.mulVec (WithLp.ofLp x))
+  WithLp.toLp (ENNReal.ofNNReal ((2 : ℕ) : NNReal))
+    (K.mulVec (WithLp.ofLp x))
 
 end MatrixTail
 

@@ -44,8 +44,11 @@ sources:
     relationship: "formalizes"
     note: >-
       Source for the fully independent SparseStack theorem and its explicit
-      constants; the corresponding Lean development is vendored byte for byte
-      from the separately recorded substantive repository revision.
+      constants.  The corresponding Lean development is vendored from the
+      separately recorded substantive repository revision, with only
+      Comparator-facing elaboration-stability normalizations: explicit
+      universe and numeral annotations and an import-order-independent proof
+      term.  These do not change the selected theorem statements.
   - title: "Limited Independence and Uniform Signed Exact-s OSNAP at the Nelson--Nguyen Scale"
     authors:
       - "Diar Heidary"
@@ -115,12 +118,14 @@ automation:
 
 fidelity:
   divergences: >-
-    No known divergence between the selected Lean declarations and the
-    corresponding theorem statements in the cited technical reports.  Scope is
-    deliberately narrower than an assertion about every OSNAP distribution.
-    The limited-independence declaration uses 4q-marginal matching of combined
-    hash-sign selectors and must not be described as the distinct paper-only
-    4q-sign/2q-hash refinement.
+    No known mathematical or statement-level divergence between the selected
+    Lean declarations and the corresponding theorem statements in the cited
+    technical reports.  Relative to the pinned substantive repository, this
+    package contains only the elaboration-stability normalizations documented
+    above.  Scope is deliberately narrower than an assertion about every OSNAP
+    distribution.  The limited-independence declaration uses 4q-marginal
+    matching of combined hash-sign selectors and must not be described as the
+    distinct paper-only 4q-sign/2q-hash refinement.
 
 review:
   status: "author-audited and agent-reviewed; not peer-reviewed"

@@ -216,10 +216,13 @@ end Basic
 section IndependentProduct
 
 variable [Fintype ι] [DecidableEq ι] [Fintype α]
+universe u_alpha_ip u_iota_ip
 
 /-- Product law with independent coordinates.  The joint mass is definitionally
 the product of the individual coordinate masses. -/
-def independentProduct (μ : ι → FiniteLaw α) : FiniteLaw (ι → α) where
+def independentProduct {α : Type u_alpha_ip} {ι : Type u_iota_ip}
+    [Fintype ι] [DecidableEq ι] [Fintype α]
+    (μ : ι → FiniteLaw α) : FiniteLaw (ι → α) where
   weight x := ∏ i, (μ i).weight (x i)
   weight_nonneg x := Finset.prod_nonneg fun i _hi => (μ i).weight_nonneg (x i)
   sum_weight := by

@@ -223,11 +223,14 @@ theorem sparseStack_gramError_norm_le_iff_ose {s b n d : ℕ}
     gramError_norm_le_iff_isGramOSE (embeddedGram F Z)
       (embeddedGram_isHermitian F Z) ε hε
 
+universe u_m u_n
+
 /-- A rectangular matrix applied to a Euclidean vector, with the codomain
 retaining its Euclidean-space wrapper. -/
-def applyRectMatrix {m n : Type*} [Fintype m] [Fintype n]
+def applyRectMatrix {m : Type u_m} {n : Type u_n} [Fintype m] [Fintype n]
     (K : Matrix m n ℝ) (x : EuclideanSpace ℝ n) : EuclideanSpace ℝ m :=
-  WithLp.toLp 2 (K.mulVec (WithLp.ofLp x))
+  WithLp.toLp (ENNReal.ofNNReal ((2 : ℕ) : NNReal))
+    (K.mulVec (WithLp.ofLp x))
 
 /-- The quadratic form of `KᵀK` is exactly the squared Euclidean norm of
 `Kx`, including all finite sums and wrappers. -/

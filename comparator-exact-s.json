@@ -2,7 +2,9 @@
   "challenge_module": "Palomar.ExactSChallenge",
   "solution_module": "Palomar.ExactSSolution",
   "theorem_names": [
-    "SparseFock.UniformExactS.uniformExactS_main"
+    "SparseFock.UniformExactS.uniformExactS_main",
+    "SparseFock.MainTheoremAssembly.canonicalB_pos",
+    "SparseFock.UniformExactS.exactS_le_rows"
   ],
   "definition_names": [],
   "permitted_axioms": [

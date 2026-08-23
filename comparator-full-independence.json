@@ -2,7 +2,8 @@
   "challenge_module": "Palomar.FullIndependentChallenge",
   "solution_module": "Palomar.FullIndependentSolution",
   "theorem_names": [
-    "SparseFock.MainTheorem.fully_independent_sparseStack_matrix"
+    "SparseFock.MainTheorem.fully_independent_sparseStack_matrix",
+    "SparseFock.MainTheoremAssembly.canonicalB_pos"
   ],
   "definition_names": [],
   "permitted_axioms": [

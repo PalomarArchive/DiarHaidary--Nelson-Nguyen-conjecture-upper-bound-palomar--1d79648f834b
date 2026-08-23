@@ -21,10 +21,11 @@ abbrev SignedHash (b : ℕ) := Fin b × Sign
 
 /-- The primitive selector law: uniform row and independent Rademacher sign. -/
 def selectorLaw (b : ℕ) (hb : 0 < b) : FiniteLaw (SignedHash b) where
-  weight := fun _ => 1 / (2 * (b : ℝ))
+  weight := fun _ => 1 / (((2 : ℕ) : ℝ) * (b : ℝ))
   weight_nonneg := by
     intro _
-    positivity
+    exact div_nonneg zero_le_one
+      (mul_nonneg (Nat.cast_nonneg 2) (Nat.cast_nonneg b))
   sum_weight := by
     simp [Fintype.card_prod]
     have hb0 : (b : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hb)

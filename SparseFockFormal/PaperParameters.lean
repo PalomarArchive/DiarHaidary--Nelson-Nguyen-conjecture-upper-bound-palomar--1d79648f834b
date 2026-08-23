@@ -25,7 +25,7 @@ noncomputable def L : ℝ := 90 * cStar ^ 2
 
 /-- The paper's base-two failure order. -/
 noncomputable def failureOrder (d : ℕ) (delta : ℝ) : ℕ :=
-  max 1 ⌈Real.logb 2 ((d : ℝ) / delta)⌉₊
+  max 1 ⌈Real.logb ((2 : ℕ) : ℝ) ((d : ℝ) / delta)⌉₊
 
 /-- `D_q = d + 2q + 1`. -/
 def Dq (d q : ℕ) : ℕ := d + 2 * q + 1
