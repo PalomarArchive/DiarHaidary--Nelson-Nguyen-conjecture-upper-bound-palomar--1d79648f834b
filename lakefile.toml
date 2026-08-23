@@ -25,7 +25,7 @@ roots = ["Palomar.FullIndependentChallenge"]
 
 [[lean_lib]]
 name = "PalomarFullIndependentSolution"
-roots = ["Palomar.FullIndependentSolution"]
+roots = ["PalomarSolutions.FullIndependentSolution"]
 
 [[lean_lib]]
 name = "PalomarExactSChallenge"
@@ -33,7 +33,7 @@ roots = ["Palomar.ExactSChallenge"]
 
 [[lean_lib]]
 name = "PalomarExactSSolution"
-roots = ["Palomar.ExactSSolution"]
+roots = ["PalomarSolutions.ExactSSolution"]
 
 [[lean_lib]]
 name = "PalomarLimitedIndependenceChallenge"
@@ -41,4 +41,4 @@ roots = ["Palomar.LimitedIndependenceChallenge"]
 
 [[lean_lib]]
 name = "PalomarLimitedIndependenceSolution"
-roots = ["Palomar.LimitedIndependenceSolution"]
+roots = ["PalomarSolutions.LimitedIndependenceSolution"]

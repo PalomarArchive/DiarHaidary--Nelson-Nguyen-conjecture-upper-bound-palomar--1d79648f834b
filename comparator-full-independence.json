@@ -1,6 +1,6 @@
 {
   "challenge_module": "Palomar.FullIndependentChallenge",
-  "solution_module": "Palomar.FullIndependentSolution",
+  "solution_module": "PalomarSolutions.FullIndependentSolution",
   "theorem_names": [
     "SparseFock.MainTheorem.fully_independent_sparseStack_matrix",
     "SparseFock.MainTheoremAssembly.canonicalB_pos"

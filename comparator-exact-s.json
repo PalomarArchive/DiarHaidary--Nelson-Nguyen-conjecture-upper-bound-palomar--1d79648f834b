@@ -1,6 +1,6 @@
 {
   "challenge_module": "Palomar.ExactSChallenge",
-  "solution_module": "Palomar.ExactSSolution",
+  "solution_module": "PalomarSolutions.ExactSSolution",
   "theorem_names": [
     "SparseFock.UniformExactS.uniformExactS_main",
     "SparseFock.MainTheoremAssembly.canonicalB_pos",

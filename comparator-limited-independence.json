@@ -1,6 +1,6 @@
 {
   "challenge_module": "Palomar.LimitedIndependenceChallenge",
-  "solution_module": "Palomar.LimitedIndependenceSolution",
+  "solution_module": "PalomarSolutions.LimitedIndependenceSolution",
   "theorem_names": [
     "SparseFock.SparseStackLimitedIndependence.rounded_operator_norm_failure_le_delta",
     "SparseFock.MainTheoremAssembly.canonicalB_pos"
